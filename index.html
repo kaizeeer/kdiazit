@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kaisser Diaz — IT Support Associate</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            mono:    ['JetBrains Mono', 'monospace'],
+            body:    ['Outfit', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: 'Outfit', sans-serif; background-color: #020617; color: #cbd5e1; overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #34d399; border-radius: 3px; }
+
+    .glass        { background: rgba(15,23,42,0.6);  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(52,211,153,0.1); }
+    .glass-strong { background: rgba(15,23,42,0.85); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(52,211,153,0.15); }
+    .glass-card   { background: rgba(30,41,59,0.5);  backdrop-filter: blur(12px); border: 1px solid rgba(52,211,153,0.08); transition: all 0.35s cubic-bezier(0.4,0,0.2,1); }
+    .glass-card:hover { background: rgba(30,41,59,0.75); border-color: rgba(52,211,153,0.3); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(52,211,153,0.08); }
+
+    .glow-text { text-shadow: 0 0 20px rgba(52,211,153,0.5); }
+    .glow-btn:hover { box-shadow: 0 0 30px rgba(52,211,153,0.35); }
+
+    .bg-grid {
+      background-image: linear-gradient(rgba(52,211,153,0.04) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(52,211,153,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .nav-link { position: relative; transition: color 0.3s ease; }
+    .nav-link::after { content:''; position:absolute; bottom:-3px; left:0; width:0; height:2px; background:#34d399; border-radius:2px; transition: width 0.3s ease; }
+    .nav-link:hover { color: #34d399; }
+    .nav-link:hover::after { width: 100%; }
+
+    .section-tag { display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#34d399; letter-spacing:0.12em; text-transform:uppercase; margin-bottom:12px; }
+    .section-tag::before { content:''; display:inline-block; width:24px; height:2px; background:#34d399; }
+
+    .skill-pill { display:inline-flex; align-items:center; gap:6px; font-size:0.78rem; color:#94a3b8; background:rgba(52,211,153,0.06); border:1px solid rgba(52,211,153,0.12); border-radius:6px; padding:4px 10px; transition:all 0.25s ease; }
+    .skill-pill:hover { background:rgba(52,211,153,0.12); border-color:rgba(52,211,153,0.3); color:#34d399; }
+
+    /* ── Cert cards ── */
+    .cert-card { background:rgba(15,23,42,0.7); border:1px solid rgba(52,211,153,0.1); border-radius:12px; padding:20px; transition:all 0.35s ease; display:flex; flex-direction:column; justify-content:space-between; min-height:185px; }
+    .cert-card:hover { border-color:rgba(52,211,153,0.35); background:rgba(15,23,42,0.9); transform:translateY(-3px); box-shadow:0 16px 40px rgba(52,211,153,0.07); }
+
+    .filter-tab { padding:7px 20px; border-radius:999px; font-size:0.82rem; font-weight:500; border:1px solid rgba(52,211,153,0.15); color:#94a3b8; cursor:pointer; transition:all 0.25s ease; font-family:'JetBrains Mono',monospace; background:transparent; }
+    .filter-tab:hover, .filter-tab.active { background:rgba(52,211,153,0.12); border-color:#34d399; color:#34d399; }
+
+    .exp-card { background:rgba(15,23,42,0.6); border:1px solid rgba(52,211,153,0.1); border-radius:16px; padding:28px 32px; transition:all 0.35s ease; position:relative; overflow:hidden; }
+    .exp-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,#34d399,rgba(52,211,153,0.2)); border-radius:0 2px 2px 0; }
+    .exp-card:hover { border-color:rgba(52,211,153,0.25); background:rgba(15,23,42,0.85); transform:translateX(4px); }
+
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+
+    #mobile-menu { max-height:0; overflow:hidden; transition:max-height 0.4s cubic-bezier(0.4,0,0.2,1); }
+    #mobile-menu.open { max-height:500px; }
+
+    .project-glow { position:relative; }
+    .project-glow::before { content:''; position:absolute; inset:-1px; border-radius:17px; background:linear-gradient(135deg,rgba(52,211,153,0.3),rgba(52,211,153,0.05),rgba(52,211,153,0.2)); z-index:-1; }
+
+    @keyframes spin       { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+    @keyframes fadeInUp   { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+    @keyframes fadeIn     { from{opacity:0} to{opacity:1} }
+    @keyframes pulse      { 0%,100%{opacity:1} 50%{opacity:0.4} }
+    @keyframes blink      { 0%,100%{opacity:1} 50%{opacity:0} }
+    @keyframes orbit      { from{transform:rotate(0deg)   translateX(110px) rotate(0deg)}    to{transform:rotate(360deg)  translateX(110px) rotate(-360deg)} }
+    @keyframes orbit2     { from{transform:rotate(120deg) translateX(110px) rotate(-120deg)} to{transform:rotate(480deg)  translateX(110px) rotate(-480deg)} }
+    @keyframes orbit3     { from{transform:rotate(240deg) translateX(110px) rotate(-240deg)} to{transform:rotate(600deg)  translateX(110px) rotate(-600deg)} }
+    @keyframes modalIn    { from{opacity:0;transform:scale(0.94) translateY(16px)} to{opacity:1;transform:scale(1) translateY(0)} }
+
+    .orbit-icon   { position:absolute; top:50%; left:50%; margin:-18px; }
+    .orbit-icon-1 { animation:orbit  12s linear infinite; }
+    .orbit-icon-2 { animation:orbit2 12s linear infinite; }
+    .orbit-icon-3 { animation:orbit3 12s linear infinite; }
+    .badge-dot    { display:inline-block; animation:blink 1.2s ease-in-out infinite; }
+
+    /* ── Cert Modal / Lightbox ── */
+    #cert-modal { display:none; position:fixed; inset:0; z-index:1000; align-items:center; justify-content:center; padding:16px; }
+    #cert-modal.open { display:flex; }
+    #cert-modal-backdrop { position:absolute; inset:0; background:rgba(2,6,23,0.88); backdrop-filter:blur(8px); }
+    #cert-modal-box {
+      position:relative; z-index:1; width:100%; max-width:860px;
+      background:rgba(15,23,42,0.97); border:1px solid rgba(52,211,153,0.2);
+      border-radius:20px; overflow:hidden; display:flex; flex-direction:column;
+      max-height:92vh; animation:modalIn 0.3s ease both;
+      box-shadow:0 0 60px rgba(52,211,153,0.12);
+    }
+    #cert-modal-header { display:flex; align-items:center; justify-content:space-between; padding:18px 24px; border-bottom:1px solid rgba(52,211,153,0.1); flex-shrink:0; }
+    #cert-modal-title  { font-family:'Syne',sans-serif; font-weight:700; color:#fff; font-size:1rem; }
+    #cert-modal-close  { width:36px; height:36px; border-radius:10px; background:rgba(52,211,153,0.08); border:1px solid rgba(52,211,153,0.15); color:#34d399; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:1rem; transition:all 0.2s ease; }
+    #cert-modal-close:hover { background:rgba(52,211,153,0.18); }
+    #cert-modal-body   { flex:1; overflow:auto; display:flex; align-items:center; justify-content:center; padding:0; min-height:300px; background:#0a101e; }
+    #cert-modal-body iframe { width:100%; height:78vh; border:none; display:block; }
+    #cert-modal-body img    { max-width:100%; max-height:78vh; object-fit:contain; display:block; }
+    #cert-modal-footer { padding:14px 24px; border-top:1px solid rgba(52,211,153,0.1); display:flex; justify-content:flex-end; gap:10px; flex-shrink:0; }
+  </style>
+</head>
+<body class="bg-slate-950 font-body antialiased">
+
+  <!-- ========== CERT LIGHTBOX MODAL ========== -->
+  <div id="cert-modal" role="dialog" aria-modal="true">
+    <div id="cert-modal-backdrop" onclick="closeCertModal()"></div>
+    <div id="cert-modal-box">
+      <div id="cert-modal-header">
+        <span id="cert-modal-title">Certificate</span>
+        <button id="cert-modal-close" onclick="closeCertModal()" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="cert-modal-body">
+        <!-- content injected by JS -->
+      </div>
+      <div id="cert-modal-footer">
+        <a id="cert-modal-download" href="#" download target="_blank"
+           class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 transition-all">
+          <i class="fa-solid fa-download"></i> Download
+        </a>
+        <a id="cert-modal-open" href="#" target="_blank"
+           class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-4 py-2 rounded-lg bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i> Open in New Tab
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass-strong transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex items-center justify-between h-16">
+        <a href="#home" class="font-mono text-emerald-400 font-bold text-lg tracking-tight hover:text-emerald-300 transition-colors">
+          &lt;<span class="text-slate-200">KDiaz</span>.<span class="text-emerald-400">IT</span>/&gt;
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home"           class="nav-link text-sm text-slate-400 font-mono">Home</a>
+          <a href="#about"          class="nav-link text-sm text-slate-400 font-mono">About</a>
+          <a href="#skills"         class="nav-link text-sm text-slate-400 font-mono">Skills</a>
+          <a href="#experience"     class="nav-link text-sm text-slate-400 font-mono">Experience</a>
+          <a href="#projects"       class="nav-link text-sm text-slate-400 font-mono">Projects</a>
+          <a href="#education"      class="nav-link text-sm text-slate-400 font-mono">Education</a>
+          <a href="#certifications" class="nav-link text-sm text-slate-400 font-mono">Certs</a>
+          <a href="#contact"        class="nav-link text-sm text-slate-400 font-mono">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+          <a href="CV.pdf" download="Kaisser_Christopher_Diaz_CV.pdf"
+             class="hidden md:inline-flex items-center gap-2 text-xs font-mono font-semibold px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20 hover:border-emerald-400 transition-all">
+            <i class="fa-solid fa-download text-xs"></i> Download CV
+          </a>
+          <button id="hamburger" class="md:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+            <span class="hamburger-line block w-6 h-0.5 bg-slate-300 rounded transition-all duration-300"></span>
+            <span class="hamburger-line block w-6 h-0.5 bg-slate-300 rounded transition-all duration-300"></span>
+            <span class="hamburger-line block w-4 h-0.5 bg-emerald-400 rounded transition-all duration-300"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden glass border-t border-emerald-500/10">
+      <div class="px-6 py-4 flex flex-col gap-4">
+        <a href="#home"           class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Home</a>
+        <a href="#about"          class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">About</a>
+        <a href="#skills"         class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Skills</a>
+        <a href="#experience"     class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Experience</a>
+        <a href="#projects"       class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Projects</a>
+        <a href="#education"      class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Education</a>
+        <a href="#certifications" class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Certifications</a>
+        <a href="#contact"        class="text-sm text-slate-300 font-mono hover:text-emerald-400 transition-colors" onclick="closeMobileMenu()">Contact</a>
+        <a href="CV.pdf" download="Kaisser_Christopher_Diaz_CV.pdf"
+           class="inline-flex items-center gap-2 text-xs font-mono font-semibold px-4 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 w-fit mt-2">
+          <i class="fa-solid fa-download text-xs"></i> Download CV
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-grid">
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(ellipse 70% 55% at 50% -5%,rgba(52,211,153,0.13) 0%,transparent 70%);"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style="background:linear-gradient(to bottom,transparent,#020617);"></div>
+    <div class="max-w-7xl mx-auto px-6 py-20 w-full">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Text -->
+        <div style="animation:fadeInUp 0.8s ease both;">
+          <div class="inline-flex items-center gap-2 mb-6 px-4 py-2 rounded-full glass border border-emerald-500/20 text-sm">
+            <span class="badge-dot w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+            <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">Open to Work · Full-time Roles</span>
+          </div>
+          <h1 class="font-display text-5xl lg:text-6xl font-bold text-white leading-tight mb-2">
+            KAISSER<br/>
+            <span class="text-emerald-400 glow-text">CHRISTOPHER</span><br/>
+            OTIG DIAZ
+          </h1>
+          <div class="flex items-center gap-3 mt-4 mb-6">
+            <div class="h-px flex-1 max-w-12 bg-emerald-500/40"></div>
+            <p class="font-mono text-sm text-emerald-400 tracking-widest uppercase">IT Support Associate</p>
+          </div>
+          <p class="text-slate-400 leading-relaxed text-base max-w-lg mb-8">
+            BSIT graduate with hands-on experience in enterprise IT infrastructure, network administration, and technical support. Experienced in deploying and managing <strong class="text-slate-300">200+ endpoint devices</strong> and handling <strong class="text-slate-300">300+ IT asset inventory entries</strong>, ensuring system readiness, driver compliance, and stable network operations.
+          </p>
+          <div class="flex gap-8 mb-10">
+            <div><div class="font-display text-3xl font-bold text-emerald-400">200+</div><div class="text-xs text-slate-500 font-mono mt-1">Endpoints Deployed</div></div>
+            <div class="w-px bg-slate-800"></div>
+            <div><div class="font-display text-3xl font-bold text-emerald-400">300+</div><div class="text-xs text-slate-500 font-mono mt-1">Assets Managed</div></div>
+            <div class="w-px bg-slate-800"></div>
+            <div><div class="font-display text-3xl font-bold text-emerald-400">14</div><div class="text-xs text-slate-500 font-mono mt-1">Certifications</div></div>
+          </div>
+          <div class="flex flex-wrap gap-4">
+            <a href="CV.pdf" download="Kaisser_Christopher_Diaz_CV.pdf"
+               class="glow-btn inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all duration-300 font-mono">
+              <i class="fa-solid fa-download"></i> Download CV
+            </a>
+            <a href="#contact"
+               class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-sm glass border border-emerald-500/30 text-emerald-400 hover:border-emerald-400 hover:bg-emerald-500/10 transition-all duration-300 font-mono">
+              <i class="fa-solid fa-paper-plane"></i> Contact Me
+            </a>
+          </div>
+          <div class="flex items-center gap-4 mt-8">
+            <a href="https://linkedin.com/in/kaisserdiaz" target="_blank" class="text-slate-500 hover:text-emerald-400 transition-colors text-lg"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/kaizeeer" target="_blank" class="text-slate-500 hover:text-emerald-400 transition-colors text-lg"><i class="fa-brands fa-github"></i></a>
+            <a href="mailto:kaisserdiaz@gmail.com" class="text-slate-500 hover:text-emerald-400 transition-colors text-lg"><i class="fa-solid fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <!-- Avatar -->
+        <div class="flex justify-center items-center" style="animation:fadeIn 1s ease 0.3s both;">
+          <div class="relative w-80 h-80 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border border-emerald-500/20"
+                 style="animation:spin 20s linear infinite; background:conic-gradient(from 0deg,rgba(52,211,153,0.15),transparent 40%,rgba(52,211,153,0.15) 60%,transparent 100%);"></div>
+            <div class="absolute inset-8 rounded-full border border-emerald-500/10" style="animation:spin 14s linear infinite reverse;"></div>
+            <div class="relative z-10 w-52 h-52 rounded-full overflow-hidden border-2 border-emerald-500/40 shadow-[0_0_40px_rgba(52,211,153,0.15)]">
+              <img src="avatar.jpg" alt="Kaisser Christopher Otig Diaz" class="w-full h-full object-cover object-top" />
+            </div>
+            <div class="orbit-icon orbit-icon-1 absolute" style="top:50%;left:50%;margin:-18px;">
+              <div class="w-9 h-9 rounded-full glass border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm shadow-lg"><i class="fa-brands fa-windows"></i></div>
+            </div>
+            <div class="orbit-icon orbit-icon-2 absolute" style="top:50%;left:50%;margin:-18px;">
+              <div class="w-9 h-9 rounded-full glass border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm shadow-lg"><i class="fa-solid fa-network-wired"></i></div>
+            </div>
+            <div class="orbit-icon orbit-icon-3 absolute" style="top:50%;left:50%;margin:-18px;">
+              <div class="w-9 h-9 rounded-full glass border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-sm shadow-lg"><i class="fa-solid fa-server"></i></div>
+            </div>
+            <div class="absolute top-6 right-6 w-2 h-2 rounded-full bg-emerald-400 opacity-60" style="animation:pulse 2s ease-in-out infinite;"></div>
+            <div class="absolute bottom-10 left-4 w-1.5 h-1.5 rounded-full bg-emerald-400 opacity-40" style="animation:pulse 2.5s ease-in-out infinite 0.5s;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50">
+      <span class="text-xs font-mono text-slate-500 tracking-widest">scroll</span>
+      <div class="w-px h-10 bg-gradient-to-b from-emerald-500 to-transparent"></div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">about me</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Who I Am</h2>
+        <p class="text-slate-500 mt-3 max-w-xl mx-auto text-sm">A motivated IT professional with hands-on experience in enterprise deployments, technical operations, and end-user support in real-world environments.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-14 items-center max-w-5xl mx-auto">
+        <div class="reveal flex justify-center">
+          <div class="relative">
+            <div class="absolute -inset-4 rounded-3xl" style="background:linear-gradient(135deg,rgba(52,211,153,0.15),rgba(52,211,153,0.03));"></div>
+            <img src="avatar.jpg" alt="Kaisser Christopher Otig Diaz – Graduation Photo"
+                 class="relative w-72 h-80 object-cover object-top rounded-2xl border border-emerald-500/25 shadow-[0_20px_60px_rgba(52,211,153,0.1)]" />
+            <div class="absolute -bottom-4 -right-4 glass border border-emerald-500/30 rounded-xl px-4 py-3 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-emerald-400"></i>
+              <div>
+                <div class="text-xs font-display font-bold text-white">BSIT Graduate</div>
+                <div class="text-xs text-slate-500 font-mono">STI College Cubao</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal" style="transition-delay:0.1s;">
+          <span class="section-tag">bsit · batch 2026</span>
+          <h3 class="font-display text-2xl font-bold text-white mb-4">Kaisser Christopher Otig Diaz</h3>
+          <p class="text-slate-400 leading-relaxed text-sm mb-5">
+            I'm a fresh BSIT graduate from STI College Cubao with specialized hands-on experience in enterprise IT infrastructure, network administration, and technical support. My internship at the <strong class="text-slate-300">Department of Information and Communications Technology (DICT)</strong> gave me real-world exposure to large-scale deployments and event-level technical operations.
+          </p>
+          <p class="text-slate-400 leading-relaxed text-sm mb-7">
+            Beyond the technical side, I'm a <strong class="text-slate-300">Civil Service Subprofessional passer</strong>, a consistent LGU scholar, and a decade-long community servant. I bring both technical precision and strong work ethics to every role.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass-card rounded-xl p-4"><i class="fa-solid fa-location-dot text-emerald-400 mb-2 block"></i><div class="text-xs text-slate-500 font-mono">Location</div><div class="text-sm text-slate-200 font-semibold mt-0.5">San Mateo, Rizal</div></div>
+            <div class="glass-card rounded-xl p-4"><i class="fa-solid fa-envelope text-emerald-400 mb-2 block"></i><div class="text-xs text-slate-500 font-mono">Email</div><div class="text-sm text-slate-200 font-semibold mt-0.5 break-all">kaisserdiaz@gmail.com</div></div>
+            <div class="glass-card rounded-xl p-4"><i class="fa-solid fa-briefcase text-emerald-400 mb-2 block"></i><div class="text-xs text-slate-500 font-mono">Status</div><div class="text-sm text-emerald-400 font-semibold mt-0.5">Open to Work</div></div>
+            <div class="glass-card rounded-xl p-4"><i class="fa-solid fa-certificate text-emerald-400 mb-2 block"></i><div class="text-xs text-slate-500 font-mono">Credentials</div><div class="text-sm text-slate-200 font-semibold mt-0.5">14 Certifications</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section id="skills" class="py-24 bg-grid relative">
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse 60% 40% at 50% 50%,rgba(52,211,153,0.05) 0%,transparent 70%);"></div>
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">core competencies</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Technical Skills</h2>
+        <p class="text-slate-500 mt-3 text-sm max-w-xl mx-auto">Enterprise-level IT skills built through real-world deployment and support operations.</p>
+      </div>
+      <div class="grid md:grid-cols-2 xl:grid-cols-3 gap-5">
+
+        <div class="reveal glass-card rounded-2xl p-6">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-brands fa-windows text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">Systems Administration</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-brands fa-windows text-xs text-emerald-500"></i>Windows 10/11</span>
+            <span class="skill-pill"><i class="fa-solid fa-server text-xs text-emerald-500"></i>Windows Server</span>
+            <span class="skill-pill"><i class="fa-brands fa-microsoft text-xs text-emerald-500"></i>Microsoft 365 Enterprise</span>
+            <span class="skill-pill"><i class="fa-solid fa-users-gear text-xs text-emerald-500"></i>Active Directory (Basic)</span>
+            <span class="skill-pill"><i class="fa-solid fa-microchip text-xs text-emerald-500"></i>Device Driver Management</span>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-6" style="transition-delay:0.05s;">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-solid fa-network-wired text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">Network Infrastructure & Hardware</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-solid fa-wifi text-xs text-emerald-500"></i>LAN/Wi-Fi Troubleshooting</span>
+            <span class="skill-pill"><i class="fa-solid fa-tower-broadcast text-xs text-emerald-500"></i>AP Configuration</span>
+            <span class="skill-pill"><i class="fa-solid fa-globe text-xs text-emerald-500"></i>IPv4 Addressing</span>
+            <span class="skill-pill"><i class="fa-solid fa-stethoscope text-xs text-emerald-500"></i>Network Diagnostics</span>
+            <span class="skill-pill"><i class="fa-solid fa-ethernet text-xs text-emerald-500"></i>Structured Cabling</span>
+            <span class="skill-pill"><i class="fa-solid fa-plug-circle-check text-xs text-emerald-500"></i>RJ45 Testing & Termination</span>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-6" style="transition-delay:0.1s;">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-solid fa-screwdriver-wrench text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">IT Support & Asset Management</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-solid fa-box-open text-xs text-emerald-500"></i>Enterprise Asset Deployment</span>
+            <span class="skill-pill"><i class="fa-solid fa-triangle-exclamation text-xs text-emerald-500"></i>HW/SW Troubleshooting</span>
+            <span class="skill-pill"><i class="fa-solid fa-desktop text-xs text-emerald-500"></i>Desktop & Laptop Diagnostics</span>
+            <span class="skill-pill"><i class="fa-solid fa-clipboard-check text-xs text-emerald-500"></i>Endpoint Auditing</span>
+            <span class="skill-pill"><i class="fa-solid fa-video text-xs text-emerald-500"></i>CCTV Operations</span>
+            <span class="skill-pill"><i class="fa-solid fa-file-lines text-xs text-emerald-500"></i>Digital Documentation</span>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-6" style="transition-delay:0.15s;">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-solid fa-rocket text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">Deployment & Event Support</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-solid fa-laptop text-xs text-emerald-500"></i>200+ Endpoint Deployment</span>
+            <span class="skill-pill"><i class="fa-solid fa-print text-xs text-emerald-500"></i>Printer Provisioning</span>
+            <span class="skill-pill"><i class="fa-solid fa-scanner text-xs text-emerald-500"></i>Scanner Provisioning</span>
+            <span class="skill-pill"><i class="fa-solid fa-microphone text-xs text-emerald-500"></i>Corporate AV Setup</span>
+            <span class="skill-pill"><i class="fa-solid fa-tv text-xs text-emerald-500"></i>Display & Camera Systems</span>
+            <span class="skill-pill"><i class="fa-solid fa-video text-xs text-emerald-500"></i>Zoom / Google Meet</span>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-6" style="transition-delay:0.2s;">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-solid fa-code text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">Basic Web Dev (AI-Assisted)</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-brands fa-html5 text-xs text-emerald-500"></i>HTML5</span>
+            <span class="skill-pill"><i class="fa-brands fa-css3-alt text-xs text-emerald-500"></i>CSS3</span>
+            <span class="skill-pill"><i class="fa-brands fa-js text-xs text-emerald-500"></i>JavaScript</span>
+            <span class="skill-pill"><i class="fa-solid fa-wind text-xs text-emerald-500"></i>Tailwind CSS</span>
+          </div>
+        </div>
+
+        <div class="reveal glass-card rounded-2xl p-6" style="transition-delay:0.25s;">
+          <div class="flex items-center gap-3 mb-5"><div class="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center"><i class="fa-solid fa-toolbox text-emerald-400"></i></div><h3 class="font-display font-bold text-slate-200 text-base">Tools & Platforms</h3></div>
+          <div class="flex flex-wrap gap-2">
+            <span class="skill-pill"><i class="fa-brands fa-google text-xs text-emerald-500"></i>Google Workspace</span>
+            <span class="skill-pill"><i class="fa-solid fa-diagram-project text-xs text-emerald-500"></i>Cisco Packet Tracer</span>
+            <span class="skill-pill"><i class="fa-brands fa-microsoft text-xs text-emerald-500"></i>Microsoft Learn</span>
+            <span class="skill-pill"><i class="fa-solid fa-camera text-xs text-emerald-500"></i>CCTV Systems</span>
+            <span class="skill-pill"><i class="fa-solid fa-file-csv text-xs text-emerald-500"></i>Asset Reporting</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section id="experience" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">professional experience</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Work Experience</h2>
+        <p class="text-slate-500 mt-3 text-sm max-w-xl mx-auto">Enterprise IT operations and support roles built on ground-level field work.</p>
+      </div>
+      <div class="flex flex-col gap-8 max-w-4xl mx-auto">
+
+        <div class="reveal exp-card">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase block mb-1">Internship · Mar 2026 – Jun 2026</span>
+              <h3 class="font-display text-xl font-bold text-white">IT Support Associate – Intern</h3>
+              <p class="text-slate-400 text-sm mt-1 flex items-center gap-2"><i class="fa-solid fa-building-columns text-emerald-500 text-xs"></i>Department of Information and Communications Technology (DICT) – Main, Quezon City</p>
+              <p class="text-slate-600 text-xs mt-1 font-mono">Management Information Systems Service – Network Administration and Security Division</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono shrink-0 h-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> Gov't Agency
+            </span>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Deployed, hardware-tested, and manually configured <strong class="text-slate-300">200+ Lenovo ThinkPad laptops</strong>, including latest system drivers and updates — achieving 100% deployment readiness prior to rollout.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Provisioned and distributed <strong class="text-slate-300">65+ Epson L6460 printers</strong> and <strong class="text-slate-300">50+ Epson DS-570WII scanners</strong> across departments — driver installation, manual IP configuration, and wireless setup.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Conducted network diagnostics and basic Access Point (AP) configuration, resolving connectivity issues and improving overall network stability.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Delivered desktop and end-user technical support for hardware, software, and network-related incidents — ensuring timely resolution and reduced operational downtime.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Conducted technical inspections and generated asset assessment reports covering <strong class="text-slate-300">300+ IT equipment entries</strong> — improving inventory accuracy via serial number, model, and diagnostic documentation.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Produced and tested <strong class="text-slate-300">37 RJ45 network cables</strong> (10m and 5m variants) for ASEAN 2026 event infrastructure — 100% continuity-tested.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Configured and deployed end-to-end technical event setups — laptops, microphones, speakers, displays, and cameras — with zero major technical disruptions reported.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Administered Zoom and Google Meet for live event operations, ensuring stable virtual session delivery for official organizational meetings.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-800">
+            <span class="skill-pill">ThinkPad Deployment</span><span class="skill-pill">AP Configuration</span><span class="skill-pill">Asset Auditing</span><span class="skill-pill">RJ45 Cabling</span><span class="skill-pill">Event AV Setup</span><span class="skill-pill">ASEAN 2026</span>
+          </div>
+        </div>
+
+        <div class="reveal exp-card" style="transition-delay:0.1s;">
+          <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-5">
+            <div>
+              <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase block mb-1">Part-time · Jul 2022 – Sep 2022 &nbsp;|&nbsp; Dec 2023 – Jan 2024</span>
+              <h3 class="font-display text-xl font-bold text-white">Technical Support Assistant</h3>
+              <p class="text-slate-400 text-sm mt-1 flex items-center gap-2"><i class="fa-solid fa-building text-emerald-500 text-xs"></i>Barangay Guitnangbayan 1 Hall – San Mateo, Rizal</p>
+              <p class="text-slate-600 text-xs mt-1 font-mono">DOLE – SPES / Summer Job Program</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono shrink-0 h-fit">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block"></span> LGU
+            </span>
+          </div>
+          <ul class="space-y-3">
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Maintained smooth operation of <strong class="text-slate-300">20+ office PCs</strong> through systematic troubleshooting, hardware cleanup, malware removal, and regular performance checks.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Managed official social media pages and produced <strong class="text-slate-300">100+ photos and video materials</strong> for documentation, public information dissemination, and reporting.</span></li>
+            <li class="flex items-start gap-3 text-slate-400 text-sm"><i class="fa-solid fa-chevron-right text-emerald-500 text-xs mt-1 shrink-0"></i><span>Operated CCTV monitoring systems covering multiple surveillance channels — performing playback reviews, incident checks, and routine hardware maintenance.</span></li>
+          </ul>
+          <div class="flex flex-wrap gap-2 mt-5 pt-5 border-t border-slate-800">
+            <span class="skill-pill">PC Maintenance</span><span class="skill-pill">CCTV Operations</span><span class="skill-pill">Malware Removal</span><span class="skill-pill">Content Production</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section id="projects" class="py-24 bg-grid relative">
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse 50% 50% at 30% 50%,rgba(52,211,153,0.05) 0%,transparent 70%);"></div>
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">portfolio</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Projects & Recognition</h2>
+        <p class="text-slate-500 mt-3 text-sm max-w-xl mx-auto">Capstone work, academic honors, and community contributions.</p>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-8 items-start">
+
+        <div class="reveal project-glow">
+          <div class="glass-strong rounded-2xl p-8 h-full relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-48 h-48 rounded-full pointer-events-none" style="background:radial-gradient(circle,rgba(52,211,153,0.07) 0%,transparent 70%);transform:translate(30%,-30%);"></div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase bg-emerald-500/10 px-3 py-1 rounded-full border border-emerald-500/20">Capstone Project</span>
+              <span class="font-mono text-xs text-slate-500">Feb 2025 – Oct 2025</span>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mt-4 mb-1">CourseFinder</h3>
+            <p class="text-slate-500 text-xs font-mono mb-5 flex items-center gap-2"><i class="fa-solid fa-school text-emerald-500"></i> STI College Cubao · Documentation Role</p>
+            <p class="text-slate-400 text-sm leading-relaxed mb-4">CourseFinder is a responsive web application designed to assist undecided senior high school students in exploring their future by linking their personality traits and interests to appropriate academic courses and career paths. By integrating the <strong class="text-slate-300">RIASEC and MBTI frameworks</strong>, the system delivers personalized recommendations highlighting suitable fields of study, career options, learning preferences, study strategies, and areas for personal growth.</p>
+            <p class="text-slate-500 text-sm leading-relaxed mb-6">Without relying on real-time external data, CourseFinder provides structured guidance — helping students make well-informed and confident decisions about their educational journey.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="skill-pill">RIASEC Framework</span><span class="skill-pill">MBTI Integration</span><span class="skill-pill">Web Application</span><span class="skill-pill">Documentation</span><span class="skill-pill">Career Guidance</span>
+            </div>
+            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-emerald-500/10">
+              <div class="text-center"><div class="font-display text-xl font-bold text-emerald-400">RIASEC</div><div class="text-xs text-slate-600 font-mono mt-1">Framework</div></div>
+              <div class="text-center border-x border-slate-800"><div class="font-display text-xl font-bold text-emerald-400">MBTI</div><div class="text-xs text-slate-600 font-mono mt-1">Integration</div></div>
+              <div class="text-center"><div class="font-display text-xl font-bold text-emerald-400">Web</div><div class="text-xs text-slate-600 font-mono mt-1">Platform</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal flex flex-col gap-5" style="transition-delay:0.1s;">
+          <div class="glass-card rounded-2xl p-6"><div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-medal text-yellow-400"></i></div><div><span class="font-mono text-xs text-slate-500 uppercase tracking-widest">Civil Service Commission · Mar 2024</span><h4 class="font-display font-bold text-slate-200 text-base mt-1">Civil Service Exam – Sub-Professional Passer</h4><p class="text-slate-500 text-xs mt-1 leading-relaxed">Passed with a rating of <strong class="text-slate-400">86.48</strong> — a nationally recognized government eligibility credential.</p></div></div></div>
+          <div class="glass-card rounded-2xl p-6"><div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-award text-emerald-400"></i></div><div><span class="font-mono text-xs text-slate-500 uppercase tracking-widest">San Mateo Municipal Hall · Oct 2023 – 2026</span><h4 class="font-display font-bold text-slate-200 text-base mt-1">Consistent LGU Scholar</h4><p class="text-slate-500 text-xs mt-1 leading-relaxed">Recognized as a consistent scholar by the Local Government Unit of San Mateo, Rizal.</p></div></div></div>
+          <div class="glass-card rounded-2xl p-6"><div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-laptop-code text-blue-400"></i></div><div><span class="font-mono text-xs text-slate-500 uppercase tracking-widest">Sep 2023</span><h4 class="font-display font-bold text-slate-200 text-base mt-1">Campus DevCon 2023</h4><p class="text-slate-500 text-xs mt-1 leading-relaxed">Attended seminar focused on software development, programming trends, and career guidance.</p></div></div></div>
+          <div class="glass-card rounded-2xl p-6"><div class="flex items-start gap-4"><div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-church text-purple-400"></i></div><div><span class="font-mono text-xs text-slate-500 uppercase tracking-widest">Mar 2015 – Dec 2025 · 10 yrs 10 mos</span><h4 class="font-display font-bold text-slate-200 text-base mt-1">Altar Server – Knights of the Altar Philippines</h4><p class="text-slate-500 text-xs mt-1 leading-relaxed">Decade-long community service and spiritual leadership.</p></div></div></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EDUCATION ========== -->
+  <section id="education" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">academic background</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Education</h2>
+      </div>
+      <div class="max-w-3xl mx-auto relative">
+        <div class="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-emerald-500 via-emerald-500/30 to-transparent"></div>
+
+        <div class="reveal flex gap-8 mb-10 pl-20 relative">
+          <div class="absolute left-0 w-16 h-16 rounded-2xl glass border border-emerald-500/30 flex items-center justify-center"><i class="fa-solid fa-graduation-cap text-emerald-400 text-xl"></i></div>
+          <div class="absolute left-8 top-8 w-2 h-2 rounded-full bg-emerald-400 -translate-x-1/2 shadow-[0_0_10px_rgba(52,211,153,0.6)]"></div>
+          <div class="glass-card rounded-2xl p-6 flex-1">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
+              <span class="font-mono text-xs text-emerald-400 tracking-widest uppercase">Sep 2022 – Jul 2026</span>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono w-fit">Current</span>
+            </div>
+            <h3 class="font-display text-lg font-bold text-white">Bachelor of Science in Information Technology (BSIT)</h3>
+            <p class="text-slate-400 text-sm mt-1 flex items-center gap-2"><i class="fa-solid fa-location-dot text-emerald-500 text-xs"></i> STI College Cubao</p>
+            <p class="text-slate-500 text-xs mt-3 leading-relaxed">Comprehensive IT program covering systems administration, network infrastructure, software development, and enterprise IT support. Expected graduation: <strong class="text-slate-400">July 2026</strong>.</p>
+          </div>
+        </div>
+
+        <div class="reveal flex gap-8 mb-10 pl-20 relative" style="transition-delay:0.1s;">
+          <div class="absolute left-0 w-16 h-16 rounded-2xl glass border border-slate-700 flex items-center justify-center"><i class="fa-solid fa-school text-slate-400 text-xl"></i></div>
+          <div class="absolute left-8 top-8 w-2 h-2 rounded-full bg-slate-500 -translate-x-1/2"></div>
+          <div class="glass-card rounded-2xl p-6 flex-1">
+            <span class="font-mono text-xs text-slate-500 tracking-widest uppercase block mb-2">Aug 2020 – May 2022</span>
+            <h3 class="font-display text-lg font-bold text-white">Senior High School – Information and Communication Technology (ICT) - Strand</h3>
+            <p class="text-slate-400 text-sm mt-1 flex items-center gap-2"><i class="fa-solid fa-location-dot text-slate-600 text-xs"></i> Our Lady of Perpetual Succor College</p>
+          </div>
+        </div>
+
+        <div class="reveal flex gap-8 pl-20 relative" style="transition-delay:0.2s;">
+          <div class="absolute left-0 w-16 h-16 rounded-2xl glass border border-slate-700 flex items-center justify-center"><i class="fa-solid fa-book-open text-slate-400 text-xl"></i></div>
+          <div class="absolute left-8 top-8 w-2 h-2 rounded-full bg-slate-500 -translate-x-1/2"></div>
+          <div class="glass-card rounded-2xl p-6 flex-1">
+            <span class="font-mono text-xs text-slate-500 tracking-widest uppercase block mb-2">Jun 2016 – Mar 2020</span>
+            <h3 class="font-display text-lg font-bold text-white">Junior High School</h3>
+            <p class="text-slate-400 text-sm mt-1 flex items-center gap-2"><i class="fa-solid fa-location-dot text-slate-600 text-xs"></i> Concepcion Integrated School – Secondary Level</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS ========== -->
+  <section id="certifications" class="py-24 bg-grid relative">
+    <div class="absolute inset-0" style="background:radial-gradient(ellipse 60% 40% at 70% 50%,rgba(52,211,153,0.05) 0%,transparent 70%);"></div>
+    <div class="max-w-7xl mx-auto px-6 relative">
+      <div class="reveal text-center mb-12">
+        <span class="section-tag justify-center">credentials</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Licenses & Certifications</h2>
+        <p class="text-slate-500 mt-3 text-sm max-w-xl mx-auto">14 verified credentials from Cisco, Microsoft, DICT, Huawei, and the Civil Service Commission.</p>
+      </div>
+
+      <div class="reveal flex flex-wrap gap-3 justify-center mb-10">
+        <button class="filter-tab active" data-filter="all">All (14)</button>
+        <button class="filter-tab" data-filter="cisco">Cisco (4)</button>
+        <button class="filter-tab" data-filter="microsoft">Microsoft (6)</button>
+        <button class="filter-tab" data-filter="gov">Core IT & Gov (4)</button>
+      </div>
+
+      <div id="cert-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+
+        <!-- 1 DICT Internship -->
+        <div class="cert-card" data-category="gov">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/15">DICT</span>
+              <span class="text-xs text-slate-600 font-mono">Jun 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-certificate text-emerald-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Certificate of Internship Completion</h4>
+            <p class="text-slate-600 text-xs">Department of Information and Communications Technology · 486 hours</p>
+          </div>
+          <button onclick="openCertModal('Coc - Scanned PDF.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 2 CSC -->
+        <div class="cert-card" data-category="gov">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-yellow-400 uppercase tracking-widest bg-yellow-500/10 px-2.5 py-1 rounded-full border border-yellow-500/15">CSC</span>
+              <span class="text-xs text-slate-600 font-mono">Dec 2025</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-yellow-500/10 border border-yellow-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-medal text-yellow-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Career Service Subprofessional Eligibility</h4>
+            <p class="text-slate-600 text-xs">Civil Service Commission · Rating: 86.48</p>
+          </div>
+          <button onclick="openCertModal('csc new _001.pdf','csc new _001.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 3 Cisco OS -->
+        <div class="cert-card" data-category="cisco">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/15">Cisco</span>
+              <span class="text-xs text-slate-600 font-mono">May 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-desktop text-blue-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Operating Systems Support</h4>
+            <p class="text-slate-600 text-xs">Cisco Networking Academy</p>
+          </div>
+          <button onclick="openCertModal('Cisco - Operating Systems Support.pdf','Cisco - Operating Systems Support.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 4 Huawei -->
+        <div class="cert-card" data-category="gov">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-red-400 uppercase tracking-widest bg-red-500/10 px-2.5 py-1 rounded-full border border-red-500/15">Huawei</span>
+              <span class="text-xs text-slate-600 font-mono">Jan 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-red-500/10 border border-red-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-cloud text-red-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">ICT Academy – Cloud Computing</h4>
+            <p class="text-slate-600 text-xs">Huawei · Development &amp; Basic Concepts of Cloud Computing</p>
+          </div>
+          <button onclick="openCertModal('Huawei ICT Academy.pdf','Huawei ICT Academy.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 5 Cisco Customer Support -->
+        <div class="cert-card" data-category="cisco">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/15">Cisco</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-headset text-blue-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">IT Customer Support Basics</h4>
+            <p class="text-slate-600 text-xs">Cisco Networking Academy</p>
+          </div>
+          <button onclick="openCertModal('Cisco - IT Customer Support Basics.pdf','Cisco - IT Customer Support Basics.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 6 Cisco Hardware -->
+        <div class="cert-card" data-category="cisco">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/15">Cisco</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-microchip text-blue-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Hardware and Upgrade Support</h4>
+            <p class="text-slate-600 text-xs">Cisco Networking Academy</p>
+          </div>
+          <button onclick="openCertModal('Cisco - Hardware and Upgrade Support.pdf','Cisco - Hardware and Upgrade Support.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 7 Cisco Packet Tracer -->
+        <div class="cert-card" data-category="cisco">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-blue-400 uppercase tracking-widest bg-blue-500/10 px-2.5 py-1 rounded-full border border-blue-500/15">Cisco</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-diagram-project text-blue-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Getting Started with Cisco Packet Tracer</h4>
+            <p class="text-slate-600 text-xs">Cisco Networking Academy</p>
+          </div>
+          <button onclick="openCertModal('Getting_Started_with_Cisco_Packet_Tracer_certificate_kaisserdiaz-gmail-com_265a32b4-817d-4321-8286-86f919a6b9dd.pdf','Getting_Started_with_Cisco_Packet_Tracer_certificate_kaisserdiaz-gmail-com_265a32b4-817d-4321-8286-86f919a6b9dd.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 8 MS Diagnostic -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-brands fa-microsoft text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Explore Support and Diagnostic Tools</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - Explore support and diagnostic tools.pdf','Microsoft Learn - Explore support and diagnostic tools.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 9 MS Windows Startup -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-brands fa-windows text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Troubleshoot Windows Startup</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - Troubleshoot windows startup.pdf','Microsoft Learn - Troubleshoot windows startup.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 10 MS Networking -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-network-wired text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Fundamentals of Computer Networking</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - Fundamentals of computer networking.pdf','Microsoft Learn - Fundamentals of computer networking.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 11 MS Drivers -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-plug text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Manage Drivers and Device Peripherals</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - Manage drivers and device peripherals.pdf','Microsoft Learn - Manage drivers and device peripherals.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 12 MS M365 Security -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-shield-halved text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">Explore Microsoft 365 Security Foundations</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - Explore Microsoft 365 security foundations.pdf','Microsoft Learn - Explore Microsoft 365 security foundations.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 13 MS What is M365 -->
+        <div class="cert-card" data-category="microsoft">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-sky-400 uppercase tracking-widest bg-sky-500/10 px-2.5 py-1 rounded-full border border-sky-500/15">Microsoft</span>
+              <span class="text-xs text-slate-600 font-mono">Apr 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-circle-question text-sky-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">What is Microsoft 365?</h4>
+            <p class="text-slate-600 text-xs">Microsoft Learn</p>
+          </div>
+          <button onclick="openCertModal('Microsoft Learn - What is Microsoft 365.pdf','Microsoft Learn - What is Microsoft 365.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+        <!-- 14 DICT LMS -->
+        <div class="cert-card" data-category="gov">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest bg-emerald-500/10 px-2.5 py-1 rounded-full border border-emerald-500/15">DICT</span>
+              <span class="text-xs text-slate-600 font-mono">Mar 2026</span>
+            </div>
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/15 flex items-center justify-center mb-3"><i class="fa-solid fa-graduation-cap text-emerald-400 text-sm"></i></div>
+            <h4 class="font-display font-bold text-slate-200 text-sm leading-snug mb-2">DICT – LMS Certification</h4>
+            <p class="text-slate-600 text-xs">HRDD-LMS, DICT Philippines · Internship Orientation</p>
+          </div>
+          <button onclick="openCertModal('Certificate.pdf','image','Certificate.pdf')"
+                  class="mt-4 inline-flex items-center gap-2 text-xs font-mono font-semibold text-emerald-400 border border-emerald-500/25 rounded-lg px-3 py-2 hover:bg-emerald-500/10 hover:border-emerald-400 transition-all w-full justify-center cursor-pointer">
+            <i class="fa-solid fa-eye text-xs"></i> View Certificate
+          </button>
+        </div>
+
+      </div><!-- /#cert-grid -->
+    </div>
+  </section>
+
+  <!-- ========== CONTACT (info only, no form) ========== -->
+  <section id="contact" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="section-tag justify-center">get in touch</span>
+        <h2 class="font-display text-4xl font-bold text-white mt-2">Contact Me</h2>
+        <p class="text-slate-500 mt-3 text-sm max-w-xl mx-auto">Open to full-time IT support roles. Reach out through any of the channels below.</p>
+      </div>
+
+      <div class="max-w-3xl mx-auto flex flex-col gap-5">
+
+        <!-- Contact details row -->
+        <div class="reveal grid sm:grid-cols-3 gap-5">
+          <a href="mailto:kaisserdiaz@gmail.com"
+             class="glass-card rounded-2xl p-6 flex flex-col items-center text-center gap-3 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-all">
+              <i class="fa-solid fa-envelope text-emerald-400 text-lg"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-mono uppercase tracking-widest mb-1">Email</p>
+              <p class="text-slate-200 text-sm font-semibold group-hover:text-emerald-400 transition-colors break-all">kaisserdiaz@gmail.com</p>
+            </div>
+          </a>
+
+          <div class="glass-card rounded-2xl p-6 flex flex-col items-center text-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center">
+              <i class="fa-solid fa-location-dot text-emerald-400 text-lg"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-mono uppercase tracking-widest mb-1">Location</p>
+              <p class="text-slate-200 text-sm font-semibold">San Mateo, Rizal</p>
+              <p class="text-slate-500 text-xs">Philippines</p>
+            </div>
+          </div>
+
+          <a href="tel:+639107238622"
+             class="glass-card rounded-2xl p-6 flex flex-col items-center text-center gap-3 group">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center group-hover:bg-emerald-500/20 transition-all">
+              <i class="fa-solid fa-phone text-emerald-400 text-lg"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-mono uppercase tracking-widest mb-1">Phone</p>
+              <p class="text-slate-200 text-sm font-semibold group-hover:text-emerald-400 transition-colors">+63 910-723-8622</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Social links -->
+        <div class="reveal glass-strong rounded-2xl p-6" style="transition-delay:0.1s;">
+          <h3 class="font-display text-base font-bold text-white mb-5 flex items-center gap-2">
+            <i class="fa-solid fa-share-nodes text-emerald-400"></i> Connect Online
+          </h3>
+          <div class="grid sm:grid-cols-2 gap-3">
+            <a href="https://linkedin.com/in/kaisserdiaz" target="_blank"
+               class="flex items-center gap-4 p-3 rounded-xl border border-slate-800 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-blue-600/10 border border-blue-600/20 flex items-center justify-center shrink-0"><i class="fa-brands fa-linkedin text-blue-400"></i></div>
+              <div class="flex-1 min-w-0">
+                <p class="text-slate-300 text-sm font-medium group-hover:text-white transition-colors">LinkedIn</p>
+                <p class="text-slate-600 text-xs truncate">linkedin.com/in/kaisserdiaz</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-600 text-xs group-hover:text-emerald-400 transition-colors shrink-0"></i>
+            </a>
+            <a href="https://github.com/kaizeeer" target="_blank"
+               class="flex items-center gap-4 p-3 rounded-xl border border-slate-800 hover:border-emerald-500/30 hover:bg-emerald-500/5 transition-all group">
+              <div class="w-10 h-10 rounded-xl bg-slate-700/40 border border-slate-600/20 flex items-center justify-center shrink-0"><i class="fa-brands fa-github text-slate-300"></i></div>
+              <div class="flex-1 min-w-0">
+                <p class="text-slate-300 text-sm font-medium group-hover:text-white transition-colors">GitHub</p>
+                <p class="text-slate-600 text-xs truncate">github.com/kaizeeer</p>
+              </div>
+              <i class="fa-solid fa-arrow-up-right-from-square text-slate-600 text-xs group-hover:text-emerald-400 transition-colors shrink-0"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Availability badge -->
+        <div class="reveal glass-card rounded-2xl p-5 border border-emerald-500/20 flex items-center gap-4" style="transition-delay:0.15s;">
+          <div class="w-3 h-3 rounded-full bg-emerald-400 shrink-0" style="animation:pulse 2s ease-in-out infinite; box-shadow:0 0 10px rgba(52,211,153,0.6);"></div>
+          <div>
+            <p class="text-emerald-400 text-sm font-mono font-semibold">Currently Available for Full-time Roles</p>
+            <p class="text-slate-500 text-xs mt-0.5">Open to IT Support Associate positions, and freelance technical support engagements.</p>
+          </div>
+          <a href="CV.pdf" download="Kaisser_Christopher_Diaz_CV.pdf"
+             class="ml-auto shrink-0 inline-flex items-center gap-2 text-xs font-mono font-semibold px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 hover:bg-emerald-400 transition-all glow-btn">
+            <i class="fa-solid fa-download"></i> CV
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="border-t border-slate-800/60 py-10 bg-slate-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <a href="#home" class="font-mono text-emerald-400 font-bold text-base hover:text-emerald-300 transition-colors">
+          &lt;<span class="text-slate-200">KDiaz</span>.<span class="text-emerald-400">IT</span>/&gt;
+        </a>
+        <p class="text-slate-600 text-xs font-mono text-center">
+          © <span id="footer-year"></span> Kaisser Christopher Otig Diaz. All rights reserved.
+        </p>
+        <div class="flex items-center gap-4">
+          <a href="https://linkedin.com/in/kaisserdiaz" target="_blank" class="text-slate-600 hover:text-emerald-400 transition-colors text-base"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://github.com/kaizeeer" target="_blank" class="text-slate-600 hover:text-emerald-400 transition-colors text-base"><i class="fa-brands fa-github"></i></a>
+          <a href="mailto:kaisserdiaz@gmail.com" class="text-slate-600 hover:text-emerald-400 transition-colors text-base"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script>
+    // Footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Hamburger
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobile-menu');
+    let menuOpen = false;
+    hamburger.addEventListener('click', () => {
+      menuOpen = !menuOpen;
+      mobileMenu.classList.toggle('open', menuOpen);
+      const lines = hamburger.querySelectorAll('.hamburger-line');
+      if (menuOpen) {
+        lines[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+        lines[1].style.opacity  = '0';
+        lines[2].style.transform = 'rotate(-45deg) translate(5px, -5px)';
+        lines[2].style.width     = '24px';
+      } else {
+        lines.forEach((l,i) => { l.style.transform=''; l.style.opacity='1'; if(i===2) l.style.width='16px'; });
+      }
+    });
+    function closeMobileMenu() {
+      menuOpen = false;
+      mobileMenu.classList.remove('open');
+      hamburger.querySelectorAll('.hamburger-line').forEach((l,i) => { l.style.transform=''; l.style.opacity='1'; if(i===2) l.style.width='16px'; });
+    }
+
+    // Scroll reveal
+    const ro = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }});
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => ro.observe(el));
+
+    // Cert filter
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const f = tab.dataset.filter;
+        document.querySelectorAll('#cert-grid .cert-card').forEach(card => {
+          const show = f === 'all' || card.dataset.category === f;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) card.style.animation = 'fadeInUp 0.4s ease both';
+        });
+      });
+    });
+
+    // Navbar scroll tint
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').style.background =
+        window.scrollY > 60 ? 'rgba(2,6,23,0.96)' : '';
+    });
+
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', function(e) {
+        const t = document.querySelector(this.getAttribute('href'));
+        if (t) { e.preventDefault(); window.scrollTo({ top: t.getBoundingClientRect().top + window.pageYOffset - 72, behavior: 'smooth' }); }
+      });
+    });
+
+    // ── CERT MODAL ────────────────────────────────────────────────
+    const certModal     = document.getElementById('cert-modal');
+    const certModalBody = document.getElementById('cert-modal-body');
+    const certModalTitle = document.getElementById('cert-modal-title');
+    const certModalDl   = document.getElementById('cert-modal-download');
+    const certModalOpen = document.getElementById('cert-modal-open');
+
+    function openCertModal(src, type, title) {
+      certModalTitle.textContent = title;
+      certModalDl.href   = src;
+      certModalOpen.href = src;
+
+      // Clear previous content
+      certModalBody.innerHTML = '';
+
+      if (type === 'pdf') {
+        const iframe = document.createElement('iframe');
+        iframe.src = src + '#toolbar=1&navpanes=0';
+        iframe.title = title;
+        certModalBody.appendChild(iframe);
+      } else {
+        // image (jpg / png)
+        const loader = document.createElement('div');
+        loader.style.cssText = 'display:flex;align-items:center;justify-content:center;width:100%;height:300px;';
+        loader.innerHTML = '<i class="fa-solid fa-spinner fa-spin" style="color:#34d399;font-size:2rem;"></i>';
+        certModalBody.appendChild(loader);
+
+        const img = document.createElement('img');
+        img.alt = title;
+        img.style.cssText = 'max-width:100%;max-height:78vh;object-fit:contain;display:none;';
+        img.onload  = () => { loader.remove(); img.style.display = 'block'; };
+        img.onerror = () => { loader.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;font-family:monospace;">Unable to load image. Use the button below to open directly.</p>'; };
+        img.src = src;
+        certModalBody.appendChild(img);
+      }
+
+      certModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCertModal() {
+      certModal.classList.remove('open');
+      document.body.style.overflow = '';
+      // Clear iframe/img to stop loading
+      setTimeout(() => { certModalBody.innerHTML = ''; }, 300);
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCertModal(); });
+  </script>
+</body>
+</html>
